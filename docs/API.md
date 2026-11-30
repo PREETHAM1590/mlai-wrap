@@ -97,7 +97,7 @@ Errors are returned in the provider's native shape with a stable code:
 
 ```json
 {
-  "build": {"package": "0.1.1", "bridge": "1.0.0", "commit": "8fa0f29…", "built": "2026-11-26T14:34:21Z",
+  "build": {"package": "0.1.2", "bridge": "1.0.0", "commit": "dc893a3…", "built": "2026-11-27T06:23:25Z",
             "go": "go1.26.11", "platform": "windows/amd64"},
   "uptime_s": 58, "direct": true, "direct_only": false, "prewarm": true, "keeper_wait_s": 30,
   "keeper": {"token_ready": true, "token_age_s": 44, "starting": false, "last_start_s": 14.5,

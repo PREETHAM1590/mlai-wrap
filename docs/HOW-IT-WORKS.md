@@ -1,9 +1,10 @@
 # How it works
 
 ```
-OpenAI client ─┐
-               ├─► mlai-bridge :8197 ──► `mlai -p … --output-format stream-json` ──► code.ml.ai
-Claude Code  ──┘
+Claude Code ─┐                     direct mode (default): run token from the keeper
+Codex ───────┼─► mlai-bridge :8197 ──────────────────────────────────► code.ml.ai gateway
+any SDK ─────┘          │
+                        └─ fallback: mlai -p … --output-format stream-json ──► code.ml.ai
 ```
 
 The bridge turns the `mlai` agent CLI into OpenAI Chat Completions, Anthropic Messages and
@@ -30,9 +31,16 @@ client ─► bridge ─► code.ml.ai/api/model/v1/chat/completions   (direct: 
 The keeper:
 
 - is a foreground `mlai -y -p` child of the bridge with a long `sleep` task, in its own folder
-  `<workdir>/.keeper/<pid>-<random>`, so two bridges on one workspace never use or stop each
-  other's runs. The folder is removed when the bridge stops. It is not `mlai --bg`, which makes Windows Terminal open and close about
-  30 tabs every time it runs.
+  `<base>/<pid>-<random>`, so two bridges never use or stop each other's runs. The folder is
+  removed when the bridge stops. It is not `mlai --bg`, which makes Windows Terminal open and
+  close about 30 tabs every time it runs.
+- finds its run by an exact match between the folder a session records and its own folder.
+  Inside a git work tree `mlai` records only the repository root, so any other `mlai` run in that
+  repository would look like the keeper. `<base>` is therefore the first of these that is
+  outside every git repository and can be created: `<workdir>/.keeper`, then
+  `<user cache folder>/mlai-bridge/keeper`, then `<temp folder>/mlai-bridge-keeper`. Links and
+  Windows junctions are followed before the git check. When none qualifies, no keeper starts,
+  the log says why, and every request uses the CLI path (or gets `503` with `-direct-only`).
 - starts one run at a time, at least 10 s apart (longer after repeated failures). A keeper whose
   token the gateway rejected is stopped before a new one starts.
 - with mlai 0.3.27 ends its run after about 40 s: the agent moves the `sleep` to the background
@@ -40,6 +48,8 @@ The keeper:
   minute while you work. A request that arrives while a new run is starting waits up to
   `-keeper-wait` (default 30 s) for it, then falls back to the CLI; the run goes on for the next
   request. Each keeper run is one ML AI Code run on your plan.
+- when its run ends without a token, reports the exit status and the end of the run's output
+  (token-like strings masked) as the reason.
 - retries a run that ends without a token after the cooldown, doubling it after each failure in
   a row (up to 32x). A sign-in, quota or network problem looks the same as an unsupported mlai,
   so nothing is switched off for good. A marker file `unsupported` left by 0.1.0 is removed.

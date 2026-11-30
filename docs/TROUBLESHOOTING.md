@@ -57,6 +57,20 @@ the last reason, and `keeper` the failures in a row with the last error. Start t
 growing pause (up to about 5 minutes); check `mlai whoami`. If a client prefers a fast error
 over a slow CLI run, use `-direct-only` or the header `X-MLAI-Direct-Only: true`.
 
+## Direct mode never starts: "no folder for the keeper outside a git repository"
+
+**Problem.** Every request uses the CLI path, and the bridge log or `mlai-wrap status` shows
+`no folder for the keeper outside a git repository`, followed by the folders it tried.
+
+**Cause.** The keeper needs a folder outside every git repository, because inside one `mlai`
+records the repository root and the bridge could take another run's token. The workspace, the
+user cache folder and the temp folder were all inside a repository, or could not be created.
+
+**Fix.** Keep `-workdir` outside any repository: the default, `<home>/mlai-bridge/workspace`,
+works unless your home folder is itself a git repository. Otherwise make sure the user cache or
+temp folder is writable and outside a repository. The message lists each folder it tried and
+why it was skipped.
+
 ## "details: not available" in mlai-wrap status
 
 **Cause.** The bridge is older than 0.1.1 (no `/v1/status`), or it has a key and `MLAI_API_KEY`

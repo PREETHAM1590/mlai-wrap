@@ -224,7 +224,7 @@ the verified `serve` bridge.
 
 ```
 mlai-bridge 1.0.0 at http://127.0.0.1:8197: ok, signed in: yes, uptime 58s
-build:      mlai-wrap 0.1.1 (mlai-bridge 1.0.0, commit 8fa0f29, committed 2026-11-26T14:34:21Z, go1.26.11, windows/amd64)
+build:      mlai-wrap 0.1.2 (mlai-bridge 1.0.0, commit dc893a3, committed 2026-11-27T06:23:25Z, go1.26.11, windows/amd64)
 direct:     on, CLI fallback on; prewarm on; keeper wait 30s
 keeper:     token ready (age 44s); last start took 14.5s
 fallback:   none since start
@@ -269,7 +269,7 @@ missing `claude` or `codex` does not change the exit code.
 ## version and help
 
 `mlai-wrap version` prints the build identity, for example
-`mlai-wrap 0.1.1 (mlai-bridge 1.0.0, commit 8fa0f29, committed 2026-11-26T14:34:21Z, go1.26.11, windows/amd64)`.
+`mlai-wrap 0.1.2 (mlai-bridge 1.0.0, commit dc893a3, committed 2026-11-27T06:23:25Z, go1.26.11, windows/amd64)`.
 A local build shows `dev` as the package version; release builds carry the tag's version. `mlai-wrap help` prints the usage text. An unknown
 command prints the usage text to stderr and exits with `2`.
 
