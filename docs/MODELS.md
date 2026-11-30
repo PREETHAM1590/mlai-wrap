@@ -29,6 +29,17 @@ They come from the ML AI Code CLI — this table mirrors what `mlai models` and
 "Spend credits" models are billed from the 50 credits the free month includes, then at
 list price — the bridge does not stop you from using them, it only reports usage.
 
+## Choosing a model
+
+```bash
+mlai-wrap claude -m pixis            # one Claude Code session
+mlai-wrap codex -m pixis-sol         # one Codex session
+mlai-wrap serve -model pixis         # the bridge's default (or MLAI_MODEL=pixis)
+```
+
+Any OpenAI or Anthropic client sends the id as `model`. A request without one uses the bridge's
+default, `pixis-opus`.
+
 ## Aliases and routing
 
 - `main` — the gateway's routing alias. If you send `model: "main"` straight to
