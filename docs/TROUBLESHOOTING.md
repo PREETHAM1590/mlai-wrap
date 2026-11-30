@@ -59,8 +59,9 @@ over a slow CLI run, use `-direct-only` or the header `X-MLAI-Direct-Only: true`
 
 ## Direct mode never starts: "no folder for the keeper outside a git repository"
 
-**Problem.** Every request uses the CLI path, and the bridge log or `mlai-wrap status` shows
-`no folder for the keeper outside a git repository`, followed by the folders it tried.
+**Problem.** Every request uses the CLI path. The bridge log, and the `fallback:` line of
+`mlai-wrap status`, show `no folder for the keeper outside a git repository`, followed by the
+folders it tried.
 
 **Cause.** The keeper needs a folder outside every git repository, because inside one `mlai`
 records the repository root and the bridge could take another run's token. The workspace, the

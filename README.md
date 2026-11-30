@@ -105,11 +105,20 @@ mlai-wrap codex  -m ml-ai-forge
 
 # the bridge's default, used when a request names no model
 mlai-wrap serve -model pixis           # or: MLAI_MODEL=pixis mlai-wrap serve
+```
 
-# from any OpenAI or Anthropic SDK: send the id as "model"
+From any OpenAI or Anthropic SDK, send the id as `model`. With curl (bash):
+
+```bash
 curl http://127.0.0.1:8197/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{"model":"pixis","messages":[{"role":"user","content":"hello"}]}'
+```
+
+The same in Windows PowerShell:
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8197/v1/chat/completions -Method Post -ContentType 'application/json' -Body '{"model":"pixis","messages":[{"role":"user","content":"hello"}]}'
 ```
 
 `mlai-wrap models` lists every id the bridge accepts. Models that spend plan credits (GPT 6
@@ -131,9 +140,10 @@ your app ────┘           │                                          
 1. A client sends an OpenAI or Anthropic request to the bridge.
 2. The bridge checks the key (if one is set), looks in its short-lived cache, and waits for a
    free slot.
-3. In **direct mode** it forwards the request to the ML AI Code gateway and streams the answer
-   back token by token, translated into the format the client asked for. Tool definitions and
-   tool calls pass through unchanged.
+3. In **direct mode** it converts the request to the gateway's chat-completions format, sends
+   it to the ML AI Code gateway, and streams the answer back token by token, converted into the
+   format the client used (OpenAI Chat, Anthropic Messages or OpenAI Responses). Tools and tool
+   calls go to the gateway natively, not through the prompt.
 4. If direct mode can't be used, the bridge **falls back to the CLI**: it runs
    `mlai -p --mode ask` with the conversation on stdin and turns the result into the same
    response format. This path is slower (the CLI returns the whole answer at once), has a
