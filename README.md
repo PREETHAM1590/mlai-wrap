@@ -15,6 +15,29 @@ The program answers to two names: `mlai-wrap` and `mlai-bridge` are the same bin
 
 ## Install
 
+You need Node.js 18 or later for both packages.
+
+### 1. Install the ML AI Code CLI (`mlai`) and sign in
+
+mlai-wrap does its work through `mlai`, so install that first:
+
+```bash
+npm install -g mlai-code
+mlai --version
+```
+
+Then sign in once with your ML AI Code account. This opens a browser:
+
+```bash
+mlai login
+```
+
+The sign-in is saved under `~/.mlai` and the bridge reuses it, so you don't have to sign in again
+for mlai-wrap. No browser on that machine? See
+[headless sign-in](docs/DEPLOYMENT.md#headless-sign-in).
+
+### 2. Install mlai-wrap
+
 ```bash
 npm install -g mlai-wrap
 ```
@@ -23,16 +46,13 @@ npm installs a prebuilt binary for your platform (Windows x64, Linux x64/arm64, 
 x64/arm64). Nothing is compiled or downloaded at install time. The binary ships as an optional
 dependency, so don't install with `--omit=optional` or `--no-optional`.
 
-You also need the ML AI Code CLI, signed in once:
+To use the launcher, Claude Code (`claude`) or Codex (`codex`) must be installed too. The bridge
+on its own needs neither.
 
-```bash
-npm install -g mlai-code
-mlai login
-```
+### 3. Check the setup
 
-No browser on that machine? See [headless sign-in](docs/DEPLOYMENT.md#headless-sign-in).
-
-Check that everything is found and signed in:
+`doctor` checks that `mlai` is installed and signed in, and whether `claude` and `codex` are
+installed:
 
 ```bash
 mlai-wrap doctor
